@@ -16,50 +16,7 @@
       const mark=document.createElement('mark');mark.textContent=text.slice(start,start+term.length);target.append(mark);cursor=start+term.length;
     }
   }
-  let taxonomy;
-  function updateBlogDetails() {
-    if (location.pathname.startsWith('/preview/')) return;
-    document.querySelectorAll('.blog-preview-note').forEach(note => { note.hidden = true; });
-    const counts = document.querySelectorAll('.sidebar-site-data .length-num');
-    const total = document.querySelector('.flower-feed-heading > span');
-    // Do not flash stale counts baked into the static pages.
-    counts.forEach(node => { node.hidden = true; });
-    if (total) total.hidden = true;
-    const show = (node, value) => {
-      if (node && node.isConnected) {
-        node.textContent = value;
-        node.hidden = false;
-      }
-    };
-    getIndex().then(posts => {
-      show(total, posts.length + ' 篇文章');
-      show(counts[0], posts.length);
-      const minutes = new Map(posts.map(p => [p.url, p.minutes]));
-      for (const card of document.querySelectorAll('#recent-posts > .recent-post-item')) {
-        const meta = card.querySelector('.article-meta-wrap');
-        const time = minutes.get(card.querySelector('a.article-title')?.pathname);
-        if (!time || !meta || meta.querySelector('.flower-duration')) continue;
-        const duration = document.createElement('span');
-        duration.className = 'flower-duration';
-        duration.textContent = '约 ' + time + ' 分钟读完';
-        meta.append(duration);
-      }
-    }).catch(() => {}); // On network failure leave the links available without counts.
-    if (!counts.length) return;
-    taxonomy ??= fetch('/sitemap.xml').then(res => {
-      if (!res.ok) throw Error('sitemap');
-      return res.text();
-    }).then(xml => {
-      const paths = [...new DOMParser().parseFromString(xml, 'application/xml')
-        .getElementsByTagName('loc')].map(node => new URL(node.textContent).pathname);
-      if (!paths.length) throw Error('empty sitemap');
-      return ['tags', 'categories'].map(key => new Set(paths.filter(path =>
-        path.startsWith('/' + key + '/') && path.split('/').filter(Boolean).length === 2)).size);
-    }).catch(() => { taxonomy = null; return []; });
-    taxonomy.then(values => values.forEach((n, i) => show(counts[i + 1], n)));
-  }
   function setup() {
-    updateBlogDetails();
     const copy=document.querySelector('[data-copy-page]');
     if(copy&&!copy.dataset.ready){copy.dataset.ready='true';copy.addEventListener('click',async()=>{const status=document.querySelector('[data-copy-status]');status.textContent='正在复制…';let timer;try{await Promise.race([navigator.clipboard.writeText(location.href),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),4000);})]);status.textContent='链接已复制';}catch{status.textContent='未能复制，请复制浏览器地址栏中的链接。';}finally{clearTimeout(timer);}});}
     const music = document.querySelector('#anMusic-page');
