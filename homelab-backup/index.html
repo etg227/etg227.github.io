@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>家庭备份 · Homelab Family Backup</title>
+<style>
+:root{color-scheme:light dark;--paper:#f4f7f6;--ink:#132f36;--tone:#12695f;--line:#bfd4ce}
+@media(prefers-color-scheme:dark){:root{--paper:#102327;--ink:#effaf6;--tone:#86ddc6;--line:#345456}}
+body{background:var(--paper);color:var(--ink);font:17px/1.85 system-ui,sans-serif;margin:0 auto;padding:0 6vw;max-width:700px}
+header,footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px;padding:24px 0;border-bottom:1px solid var(--line)}
+header a{font-weight:700;text-decoration:none}a{color:var(--tone);text-underline-offset:4px}
+main{padding:7vh 0}h1{font-size:clamp(32px,5vw,52px);line-height:1.18;margin:12px 0 28px;letter-spacing:-.03em}h2{font-size:20px;margin:32px 0 6px}p{margin:0 0 18px}small{color:var(--tone);letter-spacing:.09em}footer{border-top:1px solid var(--line);border-bottom:none}
+</style>
+<header><a href="/homelab-backup/">Homelab Family Backup</a><a href="/homelab-backup/privacy/">隐私政策</a></header>
+<main><small>PRIVATE FAMILY ARCHIVE</small><h1>Homelab Family Backup</h1>
+<p>这是一个家庭自用的备份工具。它将家庭相册和网盘的文件、数据库及恢复配置加密后保存到所有者的 Google 云端硬盘，以便在硬盘故障或误删时恢复。</p>
+<h2>为什么需要 Google Drive 权限？</h2><p>备份程序需要创建加密仓库、写入新增数据、读取快照进行恢复验证，并按保留策略清理过期版本。只申请 <code>drive.file</code> 权限，不需要查看整个云端硬盘。</p>
+<h2>如何使用？</h2><p>由所有者在自己的设备上授权，服务器定时执行。本站不接受注册、上传或登录，也不提供备份文件下载。</p><a href="/homelab-backup/privacy/">阅读数据使用和删除说明 →</a></main><footer><span>仅供家庭自用</span><a href="https://myaccount.google.com/connections">管理 Google 授权 ↗</a></footer></html>
